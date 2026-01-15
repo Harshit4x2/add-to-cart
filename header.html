@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parfum Lab Header</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #fff;
+        }
+
+
+        header {
+            width: 100%;
+            border-bottom: 1px solid #eee;
+        }
+
+        .navbar {
+            max-width: 1500px;
+            margin: auto;
+            padding: 30px 50px;
+            display: grid;
+            grid-template-columns: auto 1fr auto auto;
+            align-items: center;
+        }
+
+
+        .nav-left ul {
+            list-style: none;
+            display: flex;
+            gap: 55px;
+        }
+
+        .nav-left ul li a {
+            text-decoration: none;
+            color: #5b0033;
+            font-size: 22px;
+            font-weight: 500;
+        }
+
+        .nav-left ul li a:hover {
+            color: #b88a44;
+        }
+
+
+        .logo {
+            justify-self: center;
+        }
+
+        .logo img {
+            height: 80px;
+        }
+
+
+        .nav-right {
+            display: flex;
+            gap: 55px;
+            margin-right: 70px;
+        }
+
+        .nav-right a {
+            text-decoration: none;
+            color: #5b0033;
+            font-size: 22px;
+            font-weight: 500;
+        }
+
+        .nav-right a:hover {
+            color: #b88a44;
+        }
+
+
+        .icon {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-right: 10px;
+        }
+
+        .icon i {
+            font-size: 26px;
+            cursor: pointer;
+            color: #8a5a1f;
+            transition: 0.3s ease;
+        }
+
+        .icon i:hover {
+            color: #b88a44;
+            transform: scale(1.1);
+        }
+
+
+        .menu-btn {
+            display: none;
+            font-size: 30px;
+        }
+
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            background: #fff;
+            padding: 25px;
+            border-top: 1px solid #ddd;
+        }
+
+        .mobile-menu a {
+            padding: 14px 0;
+            text-decoration: none;
+            color: #5b0033;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .fav-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .fav-count {
+            position: absolute;
+            right: 55px;
+            background: red;
+            color: white;
+            font-size: 12px;
+            padding: 2px 6px;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .fav-icon {
+            position: relative;
+        }
+
+        #favCount {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: red;
+            color: white;
+            font-size: 12px;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:900px) {
+
+            .nav-left,
+            .nav-right {
+                display: none;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .navbar {
+                grid-template-columns: auto 1fr auto;
+                padding: 20px;
+            }
+
+            .logo {
+                justify-self: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="navbar">
+
+
+            <div class="nav-left">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Best Selling</a></li>
+                    <li><a href="#">Blogs</a></li>
+                </ul>
+            </div>
+
+
+            <div class="logo">
+                <a href="index.html"><img
+                        src="https://parfumlab.in/cdn/shop/files/Logo_130d57d1-2bf7-4d4e-b34a-f94a841f8231.png?v=1738232361&width=500"></a>
+            </div>
+
+
+            <div class="nav-right">
+                <a href="#">Trial Sets</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Shop By Brands</a>
+            </div>
+
+
+            <div class="icon">
+                <a href="prodct.html"> <button type="button" id="addbtn" onclick="goToprodct()">add</button></a>
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <a href="Signup.html"><i class="fa-regular fa-user"></i></a>
+                <a href="fav.html" class="fav-icon">
+                    <i class="fa-solid fa-heart"></i>
+                    <span id="favCount">0</span>
+                </a>
+
+
+                <a href="addtocart.html" id="cartItem">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                     <span id="icons"></span>
+                </a>
+
+                <!-- <i class="fa-solid fa-bars menu-btn" onclick="toggleMenu()"></i> -->
+            </div>
+
+
+        </div>
+
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#">Home</a>
+            <a href="#">Best Selling</a>
+            <a href="#">Blogs</a>
+            <a href="#">Trial Sets</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Shop By Brands</a>
+        </div>
+    </header>
+
+    <script>
+
+
+        console.log(cart_len);
+        let session = JSON.parse(localStorage.getItem("currentUser"));
+        if (session && session.loggedIn) {
+
+            console.log("User logged in");
+        } else {
+            console.log("User not logged in");
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById("mobileMenu");
+            menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+        }
+       
+
+function updateCartCount() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartCount = document.getElementById("icons");
+
+    if (!cartCount) return;
+
+    cartCount.innerText = cart.length;
+    cartCount.style.display = cart.length > 0 ? "inline-block" : "none";
+}
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    updateFavCount();
+    updateCartCount(); 
+});
+
+
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="header"></div>
+
+    <div class="homemain">
+        <div class="homemain_img">
+            <img src="https://cdn.shopify.com/s/files/1/0720/6817/0005/files/04_1ab46e78-5533-4edc-bfb3-81b0f3d3a4ee.jpg?v=1763636193"
+                alt="">
+        </div>
+    </div>
+    <h2 style="text-align:center; margin:40px 0;">MEN's</h2>
+
+    <div id="productList" class="product-container"></div>
+    <!-- <div class="Cart">
+          <div class="Cart_Content">
+             <i class="fa fa-exchange-alt"></i>
+              <input type="text" name="" id="yyyy">
+          </div>     
+        </div> -->
+
+
+    <!-- <div class="Categories">
+        <br><br>
+        <h1 style="margin-left: 80vh;">Shop by Categories</h1>
+
+        <div class="men">
+            <img src="https://cdn.shopify.com/s/files/1/0720/6817/0005/files/Leaf_l.png?v=1676895955" alt="">
+            <img src="https://parfumlab.in/cdn/shop/collections/Men.png?v=1676895461" alt="">
+        </div>
+        <div class="women"><img src="https://parfumlab.in/cdn/shop/collections/Women.png?v=1676895487" alt=""></div>
+
+    </div> -->
+
+
+    <script>
+
+
+     
+        fetch("header.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("header").innerHTML = data;
+                updateFavCount();
+            });
+
+        
+        let products = JSON.parse(localStorage.getItem("product")) || [];
+        let productList = document.getElementById("productList");
+
+        if (products.length === 0) {
+            productList.innerHTML = "<p style='text-align:center'>No Products Available</p>";
+        }
+
+        products.forEach((p, index) => {
+
+            let category = p.category ? p.category : "Men";
+
+            let card = document.createElement("div");
+            card.className = "card";
+
+            card.innerHTML = `
+                <button class="m" onclick="addToFav(${index})">
+                    <i class="bi bi-heart-fill"></i>
+                </button>
+
+                <img src="${p.image}" alt="${p.name}">
+                <h3>${p.name}</h3>
+                <p> ${category}</p>
+                <p>${p.description || ""}</p>
+                <p class="price">₹ ${p.price}</p>
+
+                <button class="n" onclick="addToCart(${index})">Add to cart</button>
+
+                <a href="productshow.html?id=${index}">
+                    <button class="n">View</button>
+                </a>
+            `;
+
+            productList.appendChild(card);
+        });
+
+        function addToFav(index) {
+            let favProducts = JSON.parse(localStorage.getItem("favProducts")) || [];
+            let product = products[index];
+
+            let exists = favProducts.some(p => p.image === product.image);
+
+            if (!exists) {
+                favProducts.push(product);
+                localStorage.setItem("favProducts", JSON.stringify(favProducts));
+                updateFavCount();
+                alert("Added to Favourite ");
+            } else {
+                alert("Already in Favourite");
+            }
+        }
+
+        function updateFavCount() {
+            let fav = JSON.parse(localStorage.getItem("favProducts")) || [];
+            let favCount = document.getElementById("favCount");
+
+            if (!favCount) return;
+
+            favCount.innerText = fav.length;
+            favCount.style.display = fav.length > 0 ? "inline-block" : "none";
+        }
+
+        
+        function addToCart(index) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let product = products[index];
+
+            let exists = cart.some(p => p.image === product.image);
+
+            if (!exists) {
+                cart.push(product);
+                localStorage.setItem("cart", JSON.stringify(cart));
+                alert("Product added to cart ");
+            } else {
+                alert("Already in cart");
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,296 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+        }
+
+        .cart-container {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .cart-card {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .cart-card button {
+            margin-top: 10px;
+            padding: 8px;
+            width: 100%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    
+    <div id="header"></div>
+    <h2 style="text-align:center;">My Cart</h2>
+
+    <div class="cart-container" id="cartContainer"></div>
+    <script>
+        fetch("header.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("header").innerHTML = data;
+            });
+
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let container = document.getElementById("cartContainer");
+        function displayCart() {
+            container.innerHTML = "";
+
+            if (cart.length === 0) {
+                container.innerHTML = "<p style='text-align:center;'>Cart is empty</p>";
+                return;
+            }
+
+            cart.forEach((p, index) => {
+                if (!p.qty) p.qty = 1;
+
+                let div = document.createElement("div");
+                div.className = "cart-card";
+
+                div.innerHTML = `
+                <img src="${p.image}">
+                <h3>${p.name}</h3>
+                <p>${p.category}</p>
+                <p>${p.description}</p>
+                
+                <p><b>Total:</b> ₹ ${p.price * p.qty}</p>
+                <p>
+                    <button onclick="decrement(${index})">-</button>
+                    <strong style="margin:0 10px;">${p.qty}</strong>
+                    <button onclick="increment(${index})">+</button>
+                </p>
+               
+
+                <button onclick="removeFromCart(${index})">Delete</button>
+            `;
+
+                container.appendChild(div);
+            });
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            displayCart();
+        }
+
+        function increment(index) {
+            cart[index].qty++;
+            localStorage.setItem("cart", JSON.stringify(cart));
+            displayCart();
+        }
+
+        function decrement(index) {
+            if (cart[index].qty > 1) {
+                cart[index].qty--;
+                localStorage.setItem("cart", JSON.stringify(cart));
+                displayCart();
+            }
+        }
+
+        displayCart();
+        
+        </script>
+        <script src="data.js"></script>
+
+
+</body>
+
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Cart</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+        }
+
+        .cart-container {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .cart-card {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .cart-card button {
+            margin-top: 8px;
+            padding: 8px;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+        }
+
+        .payment-btn {
+            background: #2ecc71;
+            color: #fff;
+            border: none;
+        }
+
+        .payment-box {
+            display: none;
+            margin-top: 8px;
+        }
+
+        .payment-box button {
+            background: #3498db;
+            color: #fff;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="header"></div>
+<h2 style="text-align:center;">My Cart</h2>
+
+<div class="cart-container" id="cartContainer"></div>
+  
+<script>
+    fetch("header.html")
+        .then(res => res.text())
+        .then(data => {
+            document.getElementById("header").innerHTML = data;
+        });
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let container = document.getElementById("cartContainer");
+
+    function displayCart() {
+        container.innerHTML = "";
+
+        if (cart.length === 0) {
+            container.innerHTML = "<p style='text-align:center;'>Cart is empty</p>";
+            return;
+        }
+
+        cart.forEach((p, index) => {
+            if (!p.qty) p.qty = 1;
+
+            let div = document.createElement("div");
+            div.className = "cart-card";
+
+            div.innerHTML = `
+                <img src="${p.image}">
+                <h3>${p.name}</h3>
+                <p>${p.category || ""}</p>
+                <p>${p.description || ""}</p>
+
+                <p><b>Total:</b> ₹ ${p.price * p.qty}</p>
+
+                <p>
+                    <button onclick="decrement(${index})">-</button>
+                    <strong style="margin:0 10px;">${p.qty}</strong>
+                    <button onclick="increment(${index})">+</button>
+                </p>
+
+                <button class="delete-btn" onclick="removeFromCart(${index})">
+                    Delete
+                </button>
+
+                <button class="payment-btn" onclick="showPayment(${index})">
+                    Payment
+                </button>
+
+                <div class="payment-box" id="payment-${index}">
+                  <a href="index.html"><button onclick="savePayment(${index}, 'Cash')">Cash</button></a>  
+                  <a href="index.html"><button onclick="savePayment(${index}, 'Online')">Online</button></a>  
+                </div>
+            `;
+
+            container.appendChild(div);
+        });
+    }
+
+    function removeFromCart(index) {
+        cart.splice(index, 1);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        displayCart();
+    }
+
+    function increment(index) {
+        cart[index].qty++;
+        localStorage.setItem("cart", JSON.stringify(cart));
+        displayCart();
+    }
+
+    function decrement(index) {
+        if (cart[index].qty > 1) {
+            cart[index].qty--;
+            localStorage.setItem("cart", JSON.stringify(cart));
+            displayCart();
+        }
+    }
+
+    // -------- PAYMENT LOGIC --------
+    function showPayment(index) {
+        document.getElementById("payment-" + index).style.display = "block";
+    }
+
+    function savePayment(index, method) {
+        let paymentData = JSON.parse(localStorage.getItem("paymentData")) || [];
+
+        paymentData[index] = {
+            productName: cart[index].name,
+            paymentMethod: method
+        };
+
+        localStorage.setItem("paymentData", JSON.stringify(paymentData));
+
+        alert("Payment selected: " + method);
+    }
+
+    displayCart();
+</script>
+
+</body>
+</html>

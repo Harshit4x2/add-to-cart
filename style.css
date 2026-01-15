@@ -1,0 +1,118 @@
+.homemain {
+    width: 100%;
+}
+
+.Cart {
+    height: 100vh;
+    width: 100vw;
+    background-color: rgba(0, 0, 0, 0.632);
+    position: fixed;
+    top: 0%;
+    z-index: 1;
+    display: flex;
+    justify-content: end;
+}
+
+.Cart_Content {
+    height: 100%;
+    width: 25%;
+    background-color: white;
+    border-top-left-radius: 50px;
+    border-bottom-left-radius: 50px;
+
+}
+
+button {
+    height: 25px;
+    width: px;
+   
+}
+.m{
+   background-color: white; 
+   border: white;
+   color: aliceblue;
+   i{
+    font-size: 20px;
+    margin-left: 20vh;
+   }
+}
+.m i:hover {
+    
+    color: #f34413;   /* hover color */
+    transform: scale(1.2);
+}
+
+
+.n{
+background: #141415;
+color: aliceblue;
+border-radius: 3px;
+font-size: 15px;
+
+}
+
+
+
+
+.homemain_img {
+    width: 100%;
+    height: 84vh;
+    z-index: -1;
+}
+
+.homemain_img img {
+    height: 100%;
+    width: 100%;
+    top: 0%;
+    z-index: -1;
+}
+
+
+
+.product-container {
+    width: 90%;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 10px rgba(1, 1, 1, 0.1);
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.price {
+    color: green;
+    font-weight: bold;
+    margin-top: 5px;
+    font-size: 18px;
+}
+
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(179, 176, 176, 0.2);
+}
+
+
+
+
+
+
+
+/* <!-- <div class="Cart"> */
+/* <div class="Cart_Content"> */
+/* <i class="fa fa-exchange-alt"></i> */
+/* <input type="text" name="" id="yyyy"> */
+/* </div>      */
+/* </div> --> */
